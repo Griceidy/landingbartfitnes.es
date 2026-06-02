@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método B™ — Entrena. Rejuvenece. Domina.</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600;700;900&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --petroleum: #003C46;
+  --petroleum2: #005a6e;
+  --black: #0a0a0a;
+  --gold: #D4AF37;
+  --gold2: #b8962e;
+  --beige: #E9E4D4;
+  --graphite: #2a2a2a;
+  --white: #ffffff;
+  --muted: rgba(233,228,212,0.62);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--beige);font-family:'Roboto',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* ─ TOPBAR ─ */
+.topbar{background:var(--petroleum);padding:8px 60px;display:flex;justify-content:space-between;align-items:center;}
+.topbar span{font-size:.75rem;font-weight:400;letter-spacing:.14em;color:rgba(233,228,212,.7);}
+.topbar a{font-size:.75rem;font-weight:500;letter-spacing:.1em;color:var(--gold);text-decoration:none;}
+
+/* ─ NAV ─ */
+nav{position:sticky;top:0;z-index:300;background:rgba(5,5,5,.97);backdrop-filter:blur(16px);border-bottom:2px solid var(--petroleum);padding:0 60px;display:flex;align-items:center;justify-content:space-between;height:66px;}
+.nav-logo{font-family:'Roboto Slab',serif;font-weight:700;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white);}
+.nav-logo span{color:var(--gold);}
+nav ul{list-style:none;display:flex;gap:32px;align-items:center;}
+nav ul a{font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,228,212,.65);text-decoration:none;transition:color .22s;}
+nav ul a:hover{color:var(--gold);}
+.nbtn{background:var(--gold)!important;color:var(--black)!important;padding:9px 24px;font-weight:700!important;transition:background .22s!important;}
+.nbtn:hover{background:var(--gold2)!important;color:var(--black)!important;}
+
+/* ─ HERO ─ */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;position:relative;}
+
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:100px 64px 80px 80px;background:linear-gradient(135deg,#000 0%,#001820 55%,#002530 100%);position:relative;z-index:2;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .7s .1s ease forwards;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);flex-shrink:0;}
+
+.hero-left h1{font-family:'Roboto Slab',serif;font-weight:900;font-size:clamp(2.8rem,4.8vw,5.2rem);line-height:1.05;color:var(--white);margin-bottom:12px;opacity:0;animation:fadeUp .7s .25s ease forwards;}
+.hero-left h1 .g{color:var(--gold);}
+
+.hero-sub{font-size:.8rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,90,110,.9);margin-bottom:26px;opacity:0;animation:fadeUp .7s .35s ease forwards;}
+.hero-sub b{color:rgba(233,228,212,.45);font-weight:400;}
+
+.hero-desc{font-size:1.03rem;font-weight:300;line-height:1.88;color:var(--muted);max-width:470px;margin-bottom:42px;opacity:0;animation:fadeUp .7s .45s ease forwards;}
+.hero-desc strong{color:var(--beige);font-weight:500;}
+
+.hero-btns{display:flex;gap:16px;align-items:center;opacity:0;animation:fadeUp .7s .6s ease forwards;}
+
+.btn{display:inline-block;text-decoration:none;transition:all .25s;}
+.btn-gold{background:var(--gold);color:var(--black);font-family:'Roboto',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 38px;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 26px rgba(212,175,55,.35);}
+.btn-outline{color:rgba(233,228,212,.6);font-size:.78rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;padding-bottom:3px;border-bottom:1px solid rgba(233,228,212,.2);}
+.btn-outline:hover{color:var(--gold);border-color:var(--gold);}
+
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.72) contrast(1.08) saturate(.9);display:block;}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,20,28,.65) 0%,transparent 40%),linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 45%);z-index:1;}
+.hero-right::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold);z-index:2;}
+
+.hero-badge{position:absolute;bottom:38px;right:34px;z-index:3;background:rgba(0,0,0,.8);border:1px solid rgba(212,175,55,.35);padding:18px 24px;text-align:center;backdrop-filter:blur(10px);opacity:0;animation:fadeIn 1s 1.1s ease forwards;}
+.badge-num{font-family:'Roboto Slab',serif;font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1;}
+.badge-lbl{font-size:.68rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,228,212,.5);margin-top:5px;}
+
+/* ─ STATS ─ */
+.stats{background:var(--petroleum);border-top:3px solid var(--gold);display:grid;grid-template-columns:repeat(4,1fr);}
+.st{padding:30px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
+.st:last-child{border-right:none;}
+.st-num{font-family:'Roboto Slab',serif;font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1;}
+.st-lbl{font-size:.68rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,228,212,.5);margin-top:5px;}
+
+/* ─ GOLD LINE ─ */
+hr.gl{height:3px;background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);border:none;margin:0;}
+
+/* ─ SECTION LABELS ─ */
+.sec-eye{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.sec-eye::before{content:'';width:22px;height:2px;background:var(--gold);flex-shrink:0;}
+h2.sec-h{font-family:'Roboto Slab',serif;font-weight:700;font-size:clamp(1.9rem,3vw,3rem);line-height:1.2;color:var(--white);margin-bottom:18px;}
+h2.sec-h em{color:var(--gold);font-style:normal;}
+
+/* ─ PROBLEM ─ */
+.s-problem{display:grid;grid-template-columns:1fr 1fr;}
+.pb-left{background:#0d0d0d;padding:90px 70px 90px 80px;}
+.pb-left p{font-size:.98rem;line-height:1.9;color:var(--muted);margin-bottom:16px;}
+.pain{list-style:none;margin-top:26px;border-top:1px solid rgba(255,255,255,.06);}
+.pain li{font-size:.93rem;font-weight:400;color:var(--beige);padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:12px;align-items:flex-start;}
+.pain li span{color:var(--gold);flex-shrink:0;margin-top:2px;}
+
+.pb-right{position:relative;overflow:hidden;min-height:580px;}
+.pb-right img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.6) contrast(1.05);display:block;}
+.pb-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(13,13,13,.55) 0%,transparent 40%);z-index:1;}
+.quote-over{position:absolute;bottom:44px;left:38px;right:38px;z-index:2;background:rgba(0,50,62,.8);border-left:3px solid var(--gold);padding:26px 28px;backdrop-filter:blur(10px);}
+.quote-over p{font-family:'Roboto Slab',serif;font-style:italic;font-size:1.08rem;line-height:1.65;color:var(--white);font-weight:300;margin-bottom:10px;}
+.quote-over cite{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-style:normal;}
+
+/* ─ METHOD ─ */
+.s-method{background:var(--black);padding:96px 80px;}
+.method-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px;}
+.method-top-r{font-size:.97rem;line-height:1.9;color:var(--muted);}
+.method-top-r strong{color:var(--beige);font-weight:500;}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.pillar{background:#0e0e0e;padding:42px 34px;position:relative;transition:background .3s;overflow:hidden;}
+.pillar:hover{background:#131313;}
+.pillar::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--gold);transition:width .4s;}
+.pillar:hover::after{width:100%;}
+.p-num{font-family:'Roboto Slab',serif;font-size:5rem;font-weight:700;color:rgba(212,175,55,.07);line-height:1;position:absolute;top:10px;right:18px;}
+.p-ico{width:44px;height:44px;background:var(--petroleum);border:1px solid rgba(212,175,55,.22);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:20px;}
+.pillar h3{font-family:'Roboto Slab',serif;font-weight:600;font-size:1.2rem;color:var(--white);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;}
+.pillar p{font-size:.9rem;line-height:1.85;color:var(--muted);}
+
+/* ─ SPLIT ─ */
+.s-split{display:grid;grid-template-columns:1fr 1fr;}
+.sp-img{position:relative;overflow:hidden;min-height:500px;}
+.sp-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) contrast(1.05);display:block;}
+.sp-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.45) 0%,transparent 55%);}
+.sp-content{background:var(--petroleum);padding:78px 68px;display:flex;flex-direction:column;justify-content:center;}
+.sp-content p{font-size:.97rem;line-height:1.9;color:rgba(233,228,212,.78);margin-bottom:16px;}
+.highlight{font-family:'Roboto Slab',serif;font-style:italic;font-size:1.25rem;font-weight:300;color:var(--white);border-left:3px solid var(--gold);padding-left:20px;margin:24px 0;}
+
+/* ─ TRANSFORM ─ */
+.s-tf{padding:96px 80px;background:#050505;}
+.tf-head{text-align:center;margin-bottom:60px;}
+.tf-head .sec-eye{justify-content:center;}
+.tf-grid{display:grid;grid-template-columns:1fr 44px 1fr;gap:0 0;row-gap:18px;}
+.tc{background:#0d0d0d;border:1px solid rgba(255,255,255,.05);padding:32px 28px;transition:border-color .3s,transform .3s;}
+.tc:hover{border-color:rgba(212,175,55,.28);transform:translateY(-3px);}
+.tc-lbl{font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(233,228,212,.28);margin-bottom:9px;}
+.tc-lbl.after{color:var(--gold);}
+.tc-txt{font-family:'Roboto Slab',serif;font-size:1.02rem;line-height:1.6;color:var(--white);font-weight:300;}
+.tc-arr{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.4rem;}
+
+/* ─ TESTIMONIALS ─ */
+.s-tst{padding:96px 80px;background:#080808;}
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.tc-card{background:#101010;border-top:3px solid var(--petroleum);padding:34px 30px;transition:border-color .3s;}
+.tc-card:hover{border-color:var(--gold);}
+.stars{color:var(--gold);font-size:.82rem;letter-spacing:.1em;margin-bottom:14px;}
+.tc-card p{font-size:.94rem;font-style:italic;font-weight:300;line-height:1.82;color:rgba(233,228,212,.78);margin-bottom:20px;}
+.tc-name{font-family:'Roboto Slab',serif;font-size:.85rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;}
+.tc-info{font-size:.75rem;color:rgba(233,228,212,.28);margin-top:4px;}
+
+/* ─ CTA ─ */
+.s-cta{display:grid;grid-template-columns:1fr 1fr;min-height:500px;}
+.cta-img{position:relative;overflow:hidden;}
+.cta-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.85);display:block;}
+.cta-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,rgba(0,40,52,.92) 100%);}
+.cta-body{background:var(--petroleum);padding:76px 68px;display:flex;flex-direction:column;justify-content:center;}
+.cta-body h2{font-family:'Roboto Slab',serif;font-weight:700;font-size:clamp(2rem,3vw,3rem);line-height:1.2;color:var(--white);margin-bottom:18px;}
+.cta-body h2 em{color:var(--gold);font-style:normal;}
+.cta-body p{font-size:.97rem;line-height:1.85;color:rgba(233,228,212,.72);margin-bottom:32px;max-width:420px;}
+.btn-cta{display:inline-block;background:var(--gold);color:var(--black);font-family:'Roboto',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;padding:18px 50px;text-decoration:none;transition:all .28s;align-self:flex-start;}
+.btn-cta:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,.3);}
+.cta-note{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,228,212,.28);margin-top:14px;}
+
+/* ─ FOOTER ─ */
+footer{background:#000;border-top:1px solid rgba(212,175,55,.18);padding:42px 80px;display:flex;justify-content:space-between;align-items:center;}
+.fl-brand{font-family:'Roboto Slab',serif;font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.09em;color:var(--white);}
+.fl-brand span{color:var(--gold);}
+.fl-tag{font-size:.75rem;font-style:italic;font-weight:300;color:rgba(233,228,212,.28);margin-top:4px;letter-spacing:.06em;}
+.fr-ig{font-size:.78rem;letter-spacing:.14em;color:rgba(233,228,212,.38);text-transform:uppercase;}
+.fr-ig strong{color:var(--gold);font-weight:500;}
+.fr-copy{font-size:.7rem;color:rgba(233,228,212,.18);margin-top:5px;}
+
+/* ─ REVEAL ─ */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s ease;}
+.rv.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:900px){
+  .topbar,nav{padding:10px 20px;}
+  nav ul{display:none;}
+  .hero,.s-problem,.s-split,.s-cta{grid-template-columns:1fr;}
+  .hero-right{min-height:300px;}
+  .hero-left{padding:80px 24px 50px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .s-method,.s-tf,.s-tst{padding:68px 24px;}
+  .method-top{grid-template-columns:1fr;gap:20px;}
+  .pillars{grid-template-columns:1fr;}
+  .tf-grid{grid-template-columns:1fr;}
+  .tc-arr{display:none;}
+  .tst-grid{grid-template-columns:1fr;}
+  .cta-img{min-height:240px;}
+  .cta-body,.sp-content,.pb-left{padding:60px 24px;}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:36px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>Método B™ by Bart · Entrena · Rejuvenece · Domina</span>
+  <a href="https://www.instagram.com/bart.fitnes/" target="_blank">@bart.fitnes ↗</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Método <span>B</span>™</div>
+  <ul>
+    <li><a href="#metodo">El Método</a></li>
+    <li><a href="#transformacion">Transformación</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#cta" class="nbtn">Empieza ahora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Bart Fitnes · Para hombres de 40+</p>
+    <h1>Tu imagen<br>es tu <span class="g">poder.</span></h1>
+    <p class="hero-sub">Entrena · <b>Rejuvenece</b> · Domina</p>
+    <p class="hero-desc">Un hombre de 40+ que recupera músculo, presencia y energía <strong>no solo cambia su cuerpo</strong>. Cambia su historia. Cambia su poder. Cambia su vida.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn btn-gold">Quiero transformarme</a>
+      <a href="#metodo" class="btn btn-outline">Conoce el método ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Picsum con seed fitness, sin hotlink issues -->
+    <img src="https://images.pexels.com/photos/1552252/pexels-photo-1552252.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop" alt="Hombre entrenando gym" onerror="this.style.background='#001820';this.removeAttribute('src')">
+    <div class="hero-badge">
+      <div class="badge-num">40+</div>
+      <div class="badge-lbl">Tu mejor versión<br>empieza aquí</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="st rv"><div class="st-num">12</div><div class="st-lbl">Semanas de programa</div></div>
+  <div class="st rv d1"><div class="st-num">100%</div><div class="st-lbl">Personalizado</div></div>
+  <div class="st rv d2"><div class="st-num">3</div><div class="st-lbl">Pilares: cuerpo · mente · energía</div></div>
+  <div class="st rv d3"><div class="st-num">∞</div><div class="st-lbl">Soporte y seguimiento</div></div>
+</div>
+
+<hr class="gl">
+
+<!-- PROBLEM -->
+<section class="s-problem" id="metodo">
+  <div class="pb-left">
+    <p class="sec-eye rv">El problema real</p>
+    <h2 class="sec-h rv">¿Te sientes invisible,<br>cansado, <em>estancado?</em></h2>
+    <p class="rv">A los 40 el cuerpo cambia. La energía baja. La musculatura desaparece. Y con ello algo más importante: tu presencia, tu poder, tu identidad.</p>
+    <p class="rv">El mundo no espera. Y tú tampoco deberías hacerlo.</p>
+    <ul class="pain">
+      <li class="rv"><span>▸</span>Te cansas antes y te recuperas peor que hace 10 años</li>
+      <li class="rv"><span>▸</span>El espejo ya no te reconoce como el hombre que fuiste</li>
+      <li class="rv"><span>▸</span>Llevas años "empezando el lunes" sin llegar a ningún lado</li>
+      <li class="rv"><span>▸</span>Entrenas sin método ni resultados reales y medibles</li>
+      <li class="rv"><span>▸</span>Sientes que tu mejor versión quedó en el pasado</li>
+    </ul>
+  </div>
+  <div class="pb-right">
+    <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop" alt="Entrenamiento con pesas" onerror="this.style.background='#111';this.removeAttribute('src')">
+    <div class="quote-over rv">
+      <p>"Tu imagen no es superficial. Es tu lenguaje silencioso. Cómo el mundo te percibe. Cómo te abren puertas. Cómo te respetan."</p>
+      <cite>— Bart · Coach Método B™</cite>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="s-method">
+  <div class="method-top">
+    <div>
+      <p class="sec-eye rv">El sistema probado</p>
+      <h2 class="sec-h rv">Método <em>B</em>™ —<br>Los 3 pilares</h2>
+    </div>
+    <div class="method-top-r rv">Tu mensaje no vende ejercicios. Vende <strong>poder personal</strong>. Vende estatus. Vende energía vital. Vende el renacimiento masculino después de los 40. Porque un hombre renacido no vuelve a su versión anterior.</div>
+  </div>
+  <div class="pillars">
+    <div class="pillar rv">
+      <div class="p-num">01</div>
+      <div class="p-ico">💪</div>
+      <h3>Entrena</h3>
+      <p>Entrenamiento diseñado para el metabolismo y la hormona del hombre de 40+. Recupera músculo, fuerza y resistencia con protocolos que maximizan resultados respetando tu cuerpo.</p>
+    </div>
+    <div class="pillar rv d1">
+      <div class="p-num">02</div>
+      <div class="p-ico">⚡</div>
+      <h3>Rejuvenece</h3>
+      <p>Nutrición, recuperación y bienestar integrados para que tu energía vuelva a ser la de hace 15 años. No es cuestión de edad, es cuestión de estrategia y método aplicado con precisión.</p>
+    </div>
+    <div class="pillar rv d2">
+      <div class="p-num">03</div>
+      <div class="p-ico">👑</div>
+      <h3>Domina</h3>
+      <p>Recupera presencia, estatus y confianza. Cambia tu postura, tu energía, cómo entras a una sala. Tu cuerpo habla antes que tú. Es hora de que diga lo correcto.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="gl">
+
+<!-- SPLIT -->
+<section class="s-split">
+  <div class="sp-img">
+    <img src="https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=800&h=700&fit=crop" alt="Coaching personalizado" onerror="this.style.background='#001820';this.removeAttribute('src')">
+  </div>
+  <div class="sp-content">
+    <p class="sec-eye rv">Por qué funciona</p>
+    <h2 class="sec-h rv">Un método.<br>Un <em>coach</em>. Un resultado.</h2>
+    <p class="rv">No hay fórmulas genéricas. Cada plan es tuyo: tu cuerpo, tu ritmo de vida, tu historial. Bart trabaja contigo desde el primer día para entender exactamente qué necesitas y cómo lograrlo.</p>
+    <div class="highlight rv">"Soñar. Creer. Crear. Porque un hombre renacido no vuelve a su versión anterior."</div>
+    <p class="rv">Seguimiento constante, ajustes en tiempo real y el soporte que necesitas para no abandonar cuando el camino se pone difícil.</p>
+    <a href="#cta" class="btn btn-gold rv" style="margin-top:12px;display:inline-block;">Empieza tu transformación</a>
+  </div>
+</section>
+
+<!-- TRANSFORMACIÓN -->
+<section class="s-tf" id="transformacion">
+  <div class="tf-head">
+    <p class="sec-eye rv">El antes y el después</p>
+    <h2 class="sec-h rv">No cambia solo tu cuerpo.<br>Cambia tu <em>historia.</em></h2>
+  </div>
+  <div class="tf-grid">
+    <div class="tc rv"><div class="tc-lbl">Antes</div><div class="tc-txt">Invisible. Cansado. Sin energía para lo que realmente importa.</div></div>
+    <div class="tc-arr rv d1">→</div>
+    <div class="tc rv d2"><div class="tc-lbl after">Después</div><div class="tc-txt">Presencia. Dominio. Energía vital que irradia desde dentro.</div></div>
+
+    <div class="tc rv"><div class="tc-lbl">Antes</div><div class="tc-txt">Empezando siempre, sin metodología, sin resultados visibles.</div></div>
+    <div class="tc-arr rv d1">→</div>
+    <div class="tc rv d2"><div class="tc-lbl after">Después</div><div class="tc-txt">Resultados medibles. Un sistema que funciona de verdad.</div></div>
+
+    <div class="tc rv"><div class="tc-lbl">Antes</div><div class="tc-txt">Tu mejor versión pareció quedarse atrás, en el pasado.</div></div>
+    <div class="tc-arr rv d1">→</div>
+    <div class="tc rv d2"><div class="tc-lbl after">Después</div><div class="tc-txt">Tu mejor versión está por delante. Ahora empieza de verdad.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="s-tst" id="testimonios">
+  <p class="sec-eye rv">Resultados reales</p>
+  <h2 class="sec-h rv">Hombres que ya <em>dominan</em></h2>
+  <div class="tst-grid">
+    <div class="tc-card rv">
+      <div class="stars">★★★★★</div>
+      <p>"A los 47 pensaba que mis mejores años físicos habían quedado atrás. Con el Método B recuperé músculo, energía y sobre todo esa presencia que creía haber perdido para siempre."</p>
+      <div class="tc-name">Carlos M.</div>
+      <div class="tc-info">47 años · Madrid</div>
+    </div>
+    <div class="tc-card rv d1">
+      <div class="stars">★★★★★</div>
+      <p>"No es solo el físico. Cambió cómo entro a una reunión de trabajo, cómo me relaciono, cómo me siento. Bart trabaja algo más profundo que el músculo."</p>
+      <div class="tc-name">Roberto F.</div>
+      <div class="tc-info">43 años · Barcelona</div>
+    </div>
+    <div class="tc-card rv d2">
+      <div class="stars">★★★★★</div>
+      <p>"12 semanas. Perdí 9 kilos, gané músculo y una claridad mental que no tenía desde los 30. Bart no vende ejercicio. Vende una segunda oportunidad para ser el hombre que quieres ser."</p>
+      <div class="tc-name">Javier S.</div>
+      <div class="tc-info">51 años · Valencia</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="s-cta" id="cta">
+  <div class="cta-img">
+    <img src="https://images.pexels.com/photos/1431282/pexels-photo-1431282.jpeg?auto=compress&cs=tinysrgb&w=800&h=700&fit=crop" alt="Hombre fuerte entrenando" onerror="this.style.background='#001820';this.removeAttribute('src')">
+  </div>
+  <div class="cta-body">
+    <p class="sec-eye rv">El momento es ahora</p>
+    <h2 class="rv">Soñar. Creer.<br><em>Crear.</em></h2>
+    <p class="rv">Un hombre renacido no vuelve a su versión anterior. ¿Estás listo para escribir tu nueva historia? Las plazas son limitadas.</p>
+    <a href="https://www.instagram.com/bart.fitnes/" target="_blank" class="btn-cta rv">Quiero empezar el cambio</a>
+    <p class="cta-note rv">@bart.fitnes · Plazas limitadas · Programa 100% personalizado</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="fl-brand">Método <span>B</span>™ <span style="color:rgba(233,228,212,.2);font-weight:300;">by Bart</span></div>
+    <div class="fl-tag">Entrena · Rejuvenece · Domina</div>
+  </div>
+  <div style="text-align:right;">
+    <div class="fr-ig">Instagram: <strong>@bart.fitnes</strong></div>
+    <div class="fr-copy">© 2025 Bartfitnes.es · Todos los derechos reservados</div>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.rv');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, {threshold: 0.1});
+els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
